@@ -135,6 +135,11 @@ A grep-across-files reflex becomes a Nushell pipeline — sweep with `ls`, not
       | where item =~ "pat" | each {|r| {file: $f, line: ($r.index + 1), text: $r.item}} }
       | flatten
 
+Neither `ls **` nor `glob` honours `.gitignore`: both walk `_opam`, `_build`,
+`target`, `node_modules`, `vendor` (here `**/*.ml` = 2400+ hits vs 64). Prune
+with `glob "**/*.ml" --exclude ["**/_opam/**" "**/_build/**"]`, or `ls` an
+explicit dir (`ls lib/**/*.ml`).
+
 ## Running the build gate
 
 `make` works directly:
